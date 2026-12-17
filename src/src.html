@@ -6,7 +6,7 @@
 <title>Shreyansh Singh · ML Engineer</title>
 <meta name="description" content="Shreyansh Singh, ML engineer and medical-AI researcher. Projects, publications and CV.">
 <meta property="og:title" content="Shreyansh Singh · ML Engineer">
-<meta property="og:description" content="ML engineer and medical-AI researcher. 1 paper published, 2 under review, 1st place GoQuant 2025.">
+<meta property="og:description" content="ML engineer and medical-AI researcher. 1 paper published, 4 more on the way, 1st place GoQuant 2025.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -270,7 +270,7 @@ details table{display:block;max-width:100%;overflow-x:auto}
    <div class="seg" role="group" aria-labelledby="viewlbl"><button type="button" data-track-btn="ml" aria-pressed="true">ML engineering</button><button type="button" data-track-btn="medical" aria-pressed="false">Medical AI</button></div>
   </div>
   <p class="lead" id="pitch" aria-live="polite">Ships ML systems end to end, from data and modelling to evaluation and deployment.</p>
-  <p class="proof">Published at CERC 2026 · 2 papers under review · 1st place, GoQuant 2025</p>
+  <p class="proof">Published at CERC 2026 · 4 more papers on the way · 1st place, GoQuant 2025</p>
   <div class="ctas">
    <a class="btn pri" data-cv href="cv/Shreyansh_Singh_ML_Engineer_CV.pdf" target="_blank" rel="noopener">Download CV</a>
    <a class="btn" href="#projects">See projects</a>
@@ -306,7 +306,7 @@ details table{display:block;max-width:100%;overflow-x:auto}
   <div class="win acid b-stats"><div class="wbar"><span>stats.json</span><i aria-hidden="true">– □ ×</i></div>
    <ul class="wbody stats">
     <li><b>14</b><span>projects on this page</span></li>
-    <li><b>3</b><span>papers: 1 published, 2 under review</span></li>
+    <li><b>5</b><span>papers: 1 published, 4 coming soon</span></li>
     <li><b>1st</b><span>place, GoQuant 2025</span></li>
     <li><b>Top 5</b><span>of 500+ teams, AI Innovation Sprint 2024</span></li>
    </ul></div>
@@ -417,7 +417,7 @@ function renderPapers(){
  $('#papers').innerHTML=PAPERS.map(x=>`<article class="panel paper cat" id="paper-${x.id}"><div class="shelf" aria-hidden="true"><div class="bk3"><i class="f" id="cov-${x.id}" style="background-image:url(${cover(x)})"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div></div><div><p class="meta"><span class="st${x.status==='Published'?' pub':''}">${esc(x.status)}</span><span class="mono">${esc(x.venue)}</span></p>
  <h3>${esc(x.title)}</h3><p class="au">${esc(x.authors)}</p>
  <details><summary>Abstract and key results</summary><p>${esc(x.abs)}</p><table><tbody>${x.res.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
- <div class="acts"><button class="btn" type="button" data-bib="${x.id}" aria-label="Copy BibTeX for ${esc(x.venue)} paper">Copy BibTeX</button></div></div></article>`).join('');
+ <div class="acts">${x.pdf?`<a class="btn pri" href="${x.pdf}" target="_blank" rel="noopener" aria-label="Read the ${esc(x.venue)} paper (PDF)">Read the paper ↗</a>`:`<button class="btn" type="button" disabled aria-label="Paper coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>Paper coming soon</button>`}${x.repo?`<a class="btn" href="https://github.com/shreyanshxt/${x.repo}" target="_blank" rel="noopener" aria-label="GitHub repository for ${esc(x.title)}">Repository ↗</a>`:''}<button class="btn" type="button" data-bib="${x.id}" aria-label="Copy BibTeX for ${esc(x.title)}">Copy BibTeX</button></div></div></article>`).join('');
  PAPERS.forEach(x=>{const f=FIG[x.proj];if(!f)return;const im=new Image();im.onload=()=>{const el=document.getElementById('cov-'+x.id);if(el)el.style.backgroundImage=`url(${cover(x,im)})`};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.svg().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" '))});
 }
 function openP(i){
