@@ -78,15 +78,16 @@ h1 span{color:var(--accent)}
 .cat{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:center}
 .shelf{position:relative;perspective:900px;display:grid;place-items:center;min-height:280px}
 .shelf::after{content:"";position:absolute;bottom:4px;left:20%;right:20%;height:14px;border-radius:50%;background:rgb(0 0 0/.22);filter:blur(6px)}
-.bk3{--w:168px;--h:224px;--d:16px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-30deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);animation:sway 6s ease-in-out infinite}
+.bk3{--w:168px;--h:224px;--d:6px;width:var(--w);height:var(--h);position:relative;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-30deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);animation:sway 6s ease-in-out infinite}
 .paper:hover .bk3,.paper:focus-within .bk3{animation:none;transform:rotateX(-2deg) rotateY(-8deg) translateY(-10px) scale(1.04)}
 @keyframes sway{50%{transform:rotateX(-6deg) rotateY(-18deg)}}
 .bk3 i{position:absolute;background:#fff center/cover;box-shadow:inset 0 0 0 2px #0a0a0a}
 .bk3 .f{inset:0;transform:translateZ(calc(var(--d)/2))}
-.bk3 .b{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:#2d2df5}
+.bk3 .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgb(255 255 255/.35) 0 18%,transparent 34% 62%,rgb(255 255 255/.12) 74%,transparent 86%)}
+.bk3 .b{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:var(--acc,#2d2df5)}
 .bk3 .r,.bk3 .l{top:0;height:var(--h);width:var(--d);left:calc((var(--w) - var(--d))/2)}
 .bk3 .r{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:repeating-linear-gradient(90deg,#f4f4f1 0 2px,#d6d6cf 2px 3px)}
-.bk3 .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:#2d2df5}
+.bk3 .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:var(--acc,#2d2df5)}
 .bk3 .t,.bk3 .u{left:0;width:var(--w);height:var(--d);top:calc((var(--h) - var(--d))/2);background:repeating-linear-gradient(0deg,#f4f4f1 0 2px,#d6d6cf 2px 3px)}
 .bk3 .t{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
 .bk3 .u{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
@@ -405,20 +406,36 @@ function renderProjects(){
  <div class="acts"><button class="btn pri" type="button" data-open="${i}" aria-label="Details: ${esc(p.t)}">Details</button>${codeLink(p)}</div></article>`).join('');
 }
 function fitLines(g,t,w){const L=[''];for(const wd of t.split(' ')){const s=(L.at(-1)+' '+wd).trim();if(g.measureText(s).width>w&&L.at(-1))L.push(wd);else L[L.length-1]=s}return L}
-function cover(x,img){const c=document.createElement('canvas');c.width=600;c.height=800;const g=c.getContext('2d');
- g.fillStyle='#fbfaf6';g.fillRect(0,0,600,800);g.fillStyle='#2d2df5';g.fillRect(0,0,600,96);
- g.fillStyle='#fff';g.font='900 46px Archivo, sans-serif';g.fillText(x.venue,34,64);
- g.fillStyle='#0a0a0a';g.font='800 36px Archivo, sans-serif';const L=fitLines(g,x.title,530).slice(0,6);L.forEach((l,j)=>g.fillText(l,34,160+j*44));
- g.font='500 24px Inter, sans-serif';g.fillStyle='#4a4a46';g.fillText(x.authors,34,160+L.length*44+10);
- if(img){const top=160+L.length*44+44,hh=Math.min(800-top-60,300),ww=hh*400/240;g.drawImage(img,(600-ww)/2,top,ww,hh)}
- g.fillStyle=x.status==='Published'?'#c6ff3d':'#0a0a0a';g.fillRect(0,744,600,56);g.fillStyle=x.status==='Published'?'#0a0a0a':'#fff';g.font='700 22px "JetBrains Mono", monospace';g.fillText(x.status.toUpperCase(),34,780);
+/* Magazine cover per paper: [background, ink, accent] from the site palette. */
+const PAL=[['#2d2df5','#fff','#c6ff3d'],['#c6ff3d','#0a0a0a','#2d2df5'],['#ff4d2e','#0a0a0a','#fbfaf6'],['#0a0a0a','#fbfaf6','#c6ff3d'],['#fbfaf6','#0a0a0a','#ff4d2e']];
+const pal=x=>PAL[PAPERS.indexOf(x)%PAL.length];
+function fitFont(g,t,w,max,wt,fam){let z=max;do g.font=`${wt} ${z}px ${fam}`;while(g.measureText(t).width>w&&--z>12);return z}
+function cover(x,img){const c=document.createElement('canvas');c.width=600;c.height=800;const g=c.getContext('2d'),[bg,ink,ac]=pal(x),n=PAPERS.indexOf(x)+1,[ven,yr]=[x.venue.replace(/\s*\d{4}$/,''),(x.venue.match(/\d{4}/)||[''])[0]],[head,sub='']=x.title.split(/:\s+|\?\s+/).map((t,i,a)=>i===0&&/\?/.test(x.title)&&a.length>1?t+'?':t);
+ g.fillStyle=bg;g.fillRect(0,0,600,800);
+ // masthead: venue fills the width, year and issue tucked under it
+ g.fillStyle=ink;g.textBaseline='alphabetic';const mz=fitFont(g,ven.toUpperCase(),532,170,900,'Archivo, sans-serif');g.fillText(ven.toUpperCase(),32,28+mz*.76);
+ const ry=48+mz*.76;g.fillRect(32,ry,536,4);g.font='700 18px "JetBrains Mono", monospace';g.fillText(`ISSUE 0${n} · ${yr||"2026"} · MEDICAL AI`,32,ry+30);
+ // hero: figure on a white card with a hard offset shadow, or a frequency motif when there is no figure
+ const hy=ry+56,hw=420,hh=252,hx=40;g.fillStyle='#0a0a0a';g.fillRect(hx+12,hy+12,hw,hh);g.fillStyle='#fff';g.fillRect(hx,hy,hw,hh);
+ if(img)g.drawImage(img,hx+10,hy+6,hw-20,hh-12);else{g.lineWidth=4;['#2d2df5','#ff4d2e','#0a0a0a'].forEach((col,k)=>{g.strokeStyle=col;g.beginPath();for(let t=0;t<=hw-40;t+=3){const yv=hy+hh/2+Math.sin(t/(36-k*11))*(70-k*20)*Math.exp(-t/600);t?g.lineTo(hx+20+t,yv):g.moveTo(hx+20,yv)}g.stroke()})}
+ g.lineWidth=4;g.strokeStyle='#0a0a0a';g.strokeRect(hx,hy,hw,hh);
+ // status sticker, slightly rotated over the hero's corner
+ g.save();g.translate(492,hy+64);g.rotate(.18);g.fillStyle=ac;g.beginPath();g.arc(0,0,70,0,7);g.fill();g.lineWidth=4;g.stroke();g.fillStyle=ac==='#fbfaf6'||ac==='#c6ff3d'?'#0a0a0a':'#fff';g.textAlign='center';const sw=x.status.toUpperCase().split(' ');g.font='900 22px Archivo, sans-serif';sw.forEach((w,k)=>g.fillText(w,0,8+(k-(sw.length-1)/2)*24));g.restore();
+ // headline and dek
+ g.fillStyle=ink;let hz=58,L;do{g.font=`800 ${hz}px Archivo, sans-serif`;L=fitLines(g,head,536)}while(L.length>3&&(hz-=4)>28);
+ let y=hy+hh+40+hz*.8;L.slice(0,3).forEach(l=>{g.fillText(l,32,y);y+=hz*1.02});
+ g.font='500 21px Inter, sans-serif';g.globalAlpha=.85;const D=fitLines(g,sub,536);D.slice(0,2).forEach((l,k)=>g.fillText(k===1&&D.length>2?l.replace(/\s*\S+$/,' …'):l,32,y+8+k*27));g.globalAlpha=1;
+ // footer: barcode and price line
+ g.fillStyle=ink;for(let k=0,bx=440;bx<568;k++){const w=1+((n*7+k*13)%4);g.fillRect(bx,742,w,40);bx+=w+2}
+ g.font='700 16px "JetBrains Mono", monospace';g.fillText('SHREYANSHXT.GITHUB.IO',32,780);
  return c.toDataURL('image/jpeg',.9)}
 function renderPapers(){
- $('#papers').innerHTML=PAPERS.map(x=>`<article class="panel paper cat" id="paper-${x.id}"><div class="shelf" aria-hidden="true"><div class="bk3"><i class="f" id="cov-${x.id}" style="background-image:url(${cover(x)})"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div></div><div><p class="meta"><span class="st${x.status==='Published'?' pub':''}">${esc(x.status)}</span><span class="mono">${esc(x.venue)}</span></p>
+ $('#papers').innerHTML=PAPERS.map(x=>`<article class="panel paper cat" id="paper-${x.id}"><div class="shelf" aria-hidden="true"><div class="bk3" style="--acc:${pal(x)[0]}"><i class="f" id="cov-${x.id}" style="background-image:url(${cover(x)})"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div></div><div><p class="meta"><span class="st${x.status==='Published'?' pub':''}">${esc(x.status)}</span><span class="mono">${esc(x.venue)}</span></p>
  <h3>${esc(x.title)}</h3><p class="au">${esc(x.authors)}</p>
  <details><summary>Abstract and key results</summary><p>${esc(x.abs)}</p><table><tbody>${x.res.map(([a,b])=>`<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table></details>
  <div class="acts">${x.pdf?`<a class="btn pri" href="${x.pdf}" target="_blank" rel="noopener" aria-label="Read the ${esc(x.venue)} paper (PDF)">Read the paper ↗</a>`:`<button class="btn" type="button" disabled aria-label="Paper coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>Paper coming soon</button>`}${x.repo?`<a class="btn" href="https://github.com/shreyanshxt/${x.repo}" target="_blank" rel="noopener" aria-label="GitHub repository for ${esc(x.title)}">Repository ↗</a>`:''}<button class="btn" type="button" data-bib="${x.id}" aria-label="Copy BibTeX for ${esc(x.title)}">Copy BibTeX</button></div></div></article>`).join('');
  PAPERS.forEach(x=>{const f=FIG[x.proj];if(!f)return;const im=new Image();im.onload=()=>{const el=document.getElementById('cov-'+x.id);if(el)el.style.backgroundImage=`url(${cover(x,im)})`};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.svg().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" '))});
+ document.fonts?.ready.then(()=>PAPERS.forEach(x=>{if(!FIG[x.proj]){const el=document.getElementById('cov-'+x.id);if(el)el.style.backgroundImage=`url(${cover(x)})`}}));
 }
 function openP(i){
  const p=PROJ[i],pap=PAPERS.find(x=>x.proj===p.id),f=FIG[p.id];
