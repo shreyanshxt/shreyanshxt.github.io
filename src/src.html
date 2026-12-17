@@ -117,6 +117,7 @@ h3{font-size:18px;font-weight:600;line-height:1.3}
 .card .meta{font-size:12px;text-transform:uppercase;color:var(--mute);margin:0}
 .card h3{font-family:Archivo,sans-serif;font-weight:900;font-size:26px;letter-spacing:-.01em}
 .card .one{margin:0}
+.more{display:flex;justify-content:center;margin-top:36px}.more[hidden]{display:none}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border:2px solid var(--line)}
 .kpi div{display:flex;flex-direction:column-reverse;padding:10px 12px}
 .kpi div+div{border-left:2px solid var(--line)}
@@ -215,15 +216,10 @@ details table{display:block;max-width:100%;overflow-x:auto}
 .bento h3{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
 .bento h3:not(:first-child){margin-top:22px}
 .bento p{margin:0}
-.b-about{grid-column:span 4}.b-skills{grid-column:span 5}.b-stats{grid-column:span 3}
+.b-about{grid-column:span 5}.b-skills{grid-column:span 7}
 .b-exp{grid-column:span 8}.b-aw{grid-column:span 4}
 .b-cta{grid-column:span 4}.b-term{grid-column:span 5}.b-bye{grid-column:span 3;display:flex;flex-direction:column;gap:18px}
 .sk2{display:grid;gap:14px}.sk2 dt{font:700 12px/1.3 'JetBrains Mono',monospace;text-transform:uppercase;color:var(--accent)}.sk2 dd{margin:2px 0 0;font-size:15px}
-.stats{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0;padding:0;flex:1}
-.stats li{padding:16px;border-bottom:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
-.stats li:nth-child(odd){border-right:2px solid var(--line)}
-.stats li:nth-last-child(-n+2){border-bottom:0}
-.stats b{font:900 30px/1 Archivo,sans-serif}.stats span{font-size:13px;color:var(--mute);line-height:1.35}
 .exp{border-left:0;display:grid;gap:4px}
 .exp li{display:grid;grid-template-columns:130px minmax(0,1fr);column-gap:20px;padding:0 0 18px 26px;border-left:var(--bw) solid var(--line);margin-left:7px}
 .exp li::before{left:-10px;top:4px;width:14px;height:14px;background:var(--acid);border:3px solid var(--line);border-radius:0}
@@ -239,10 +235,9 @@ details table{display:block;max-width:100%;overflow-x:auto}
 .term{font:500 14px/1.9 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#0a0a0a;color:#efeee8;flex:1}
 .term .p{color:var(--acid)}.term a{color:var(--acid)}
 .term .cur{background:var(--acid);margin-left:6px}
-@media(max-width:1099px){.b-about,.b-skills{grid-column:span 6}.b-stats{grid-column:span 12}.b-exp,.b-aw{grid-column:span 12}.b-cta,.b-term{grid-column:span 6}.b-bye{grid-column:span 12}.stats{grid-template-columns:repeat(4,1fr)}.stats li{border-bottom:0;border-right:2px solid var(--line)}.stats li:last-child{border-right:0}}
+@media(max-width:1099px){.b-about,.b-skills{grid-column:span 6}.b-exp,.b-aw{grid-column:span 12}.b-cta,.b-term{grid-column:span 6}.b-bye{grid-column:span 12}}
 @media(max-width:899px){
  .bento{grid-template-columns:1fr;gap:18px}.bento>*{grid-column:1/-1!important}
- .stats{grid-template-columns:1fr 1fr}.stats li{border-right:0;border-bottom:2px solid var(--line)}.stats li:nth-child(odd){border-right:2px solid var(--line)}.stats li:nth-last-child(-n+2){border-bottom:0}
  .exp li{grid-template-columns:1fr}.exp li .meta{grid-row:auto}
  .top .wrap{padding:0}.brand{border-right:0;min-height:56px;padding:0 14px}.brand small{display:none}
  .navl{margin:0;border-top:var(--bw) solid var(--line)}.navl a{min-height:46px;padding:0 6px;flex:1;justify-content:center;font-size:12px}.navl a:first-child{border-left:0}
@@ -286,7 +281,7 @@ details table{display:block;max-width:100%;overflow-x:auto}
 </div>
 
 <section id="about"><div class="wrap">
- <div class="sh"><div><span class="tag">01 · About</span><h2>Résumé in 30 seconds</h2></div><a class="btn pri" data-cv href="cv/Shreyansh_Singh_ML_Engineer_CV.pdf" target="_blank" rel="noopener">Download CV</a></div>
+ <div class="sh"><div><span class="tag">01 · About</span><h2>Résumé in 30 seconds</h2></div></div>
  <div class="bento">
   <div class="panel b-about">
    <h3>About me</h3>
@@ -304,13 +299,6 @@ details table{display:block;max-width:100%;overflow-x:auto}
     <div><dt>Medical imaging</dt><dd>MRI (BraTS), mammography, NiBabel, Nilearn, ANTs, OpenCV</dd></div>
     <div><dt>Reliability &amp; XAI</dt><dd>SHAP, LIME, Grad-CAM, calibration, domain shift, ablations</dd></div>
    </dl></div>
-  <div class="win acid b-stats"><div class="wbar"><span>stats.json</span><i aria-hidden="true">– □ ×</i></div>
-   <ul class="wbody stats">
-    <li><b>14</b><span>projects on this page</span></li>
-    <li><b>5</b><span>papers: 1 published, 4 coming soon</span></li>
-    <li><b>1st</b><span>place, GoQuant 2025</span></li>
-    <li><b>Top 5</b><span>of 500+ teams, AI Innovation Sprint 2024</span></li>
-   </ul></div>
   <div class="panel b-exp">
    <h3>Experience</h3>
    <ol class="exp">
@@ -343,6 +331,7 @@ details table{display:block;max-width:100%;overflow-x:auto}
   <div class="pctl"><button class="btn" type="button" id="pprev" aria-label="Previous disc">←</button><button class="btn" type="button" id="pnext" aria-label="Next disc">→</button><span class="mono small" id="pnow" aria-live="polite"></span><button class="btn pri" type="button" id="pins">Insert disc</button><button class="btn" type="button" id="popen" disabled>Open project</button></div>
  </figure>
  <div class="grid" id="grid"></div>
+ <div class="more"><button class="btn" type="button" id="more" aria-controls="grid"></button></div>
 </div></section>
 
 <section id="research"><div class="wrap">
@@ -393,15 +382,17 @@ const TR={ml:{pitch:'Ships ML systems end to end, from data and modelling to eva
  medical:{pitch:'Builds interpretable, reliable AI for medical imaging, and audits where it fails.',cv:'cv/Shreyansh_Singh_Medical_AI_CV.pdf',fig:'Fig. 01 / DNA, AUROC under shift, cross'}};
 const PROJ=window.PROJ,PAPERS=window.PAPERS,FIG=window.FIG||{};
 const track=TR[root.dataset.track]?root.dataset.track:'ml';root.dataset.track=track;
-let filt='all';
+let filt='all',all=false;const FEAT=6;
 const label=tr=>tr==='ml'?'ML engineering':'Medical AI';
 const codeLink=p=>repo(p.id)?`<a class="btn" href="${repo(p.id)}" target="_blank" rel="noopener" aria-label="Code for ${esc(p.t)} on GitHub">Code ↗</a>`:'<span class="small">Private repo, code on request</span>';
 
 function renderProjects(){
  const t=root.dataset.track;
- const list=PROJ.map((p,i)=>({p,i})).filter(({p})=>filt==='all'||p.tr===filt).sort((a,b)=>(b.p.tr===t)-(a.p.tr===t)||b.p.y-a.p.y||a.i-b.i);
- $('#grid').innerHTML=list.map(({p,i})=>`<article class="card"><p class="meta">${label(p.tr)} · ${p.y}</p><h3>${esc(p.t)}</h3><p class="one">${esc(p.one)}</p>
- <dl class="kpi">${p.k.map(([v,l])=>`<div><dt>${esc(l)}</dt><dd${v.length>7?' class="long"':''}>${esc(v).replace('→','→<wbr>')}</dd></div>`).join('')}</dl>
+ const full=PROJ.map((p,i)=>({p,i})).filter(({p})=>filt==='all'||p.tr===filt).sort((a,b)=>(b.p.tr===t)-(a.p.tr===t)||b.p.y-a.p.y||a.i-b.i);
+ const list=all?full:full.slice(0,FEAT),mb=$('#more');
+ mb.parentElement.hidden=full.length<=FEAT;mb.textContent=all?'Show fewer':`Show all ${full.length} projects`;mb.setAttribute('aria-expanded',all);
+ $('#grid').innerHTML=list.map(({p,i},n)=>`<article class="card"><p class="meta">${label(p.tr)} · ${p.y}</p><h3>${esc(p.t)}</h3><p class="one">${esc(p.one)}</p>
+ ${n<FEAT?`<dl class="kpi">${p.k.map(([v,l])=>`<div><dt>${esc(l)}</dt><dd${v.length>7?' class="long"':''}>${esc(v).replace('→','→<wbr>')}</dd></div>`).join('')}</dl>`:''}
  <ul class="chips" aria-label="Built with">${p.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
  <div class="acts"><button class="btn pri" type="button" data-open="${i}" aria-label="Details: ${esc(p.t)}">Details</button>${codeLink(p)}</div></article>`).join('');
 }
@@ -452,6 +443,7 @@ function setTrack(t){root.dataset.track=t;$$('[data-track-btn]').forEach(b=>b.se
 
 $('#theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 $$('[data-track-btn]').forEach(b=>b.onclick=()=>setTrack(b.dataset.trackBtn));
+$('#more').onclick=()=>{const was=all;all=!all;renderProjects();if(was)$('#projects').scrollIntoView()};
 $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderProjects()});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-open]'),bb=e.target.closest('[data-bib]');
  if(o)openP(+o.dataset.open);
