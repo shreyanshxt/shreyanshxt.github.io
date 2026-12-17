@@ -84,10 +84,10 @@ h1 span{color:var(--accent)}
 .bk3 i{position:absolute;background:#fff center/cover;box-shadow:inset 0 0 0 2px #0a0a0a}
 .bk3 .f{inset:0;transform:translateZ(calc(var(--d)/2))}
 .bk3 .f::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgb(255 255 255/.35) 0 18%,transparent 34% 62%,rgb(255 255 255/.12) 74%,transparent 86%)}
-.bk3 .b{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:var(--acc,#2d2df5)}
+.bk3 .b{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d)/2));background:#0a0a0a}
 .bk3 .r,.bk3 .l{top:0;height:var(--h);width:var(--d);left:calc((var(--w) - var(--d))/2)}
 .bk3 .r{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:repeating-linear-gradient(90deg,#f4f4f1 0 2px,#d6d6cf 2px 3px)}
-.bk3 .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:var(--acc,#2d2df5)}
+.bk3 .l{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));background:#0a0a0a}
 .bk3 .t,.bk3 .u{left:0;width:var(--w);height:var(--d);top:calc((var(--h) - var(--d))/2);background:repeating-linear-gradient(0deg,#f4f4f1 0 2px,#d6d6cf 2px 3px)}
 .bk3 .t{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}
 .bk3 .u{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
@@ -406,25 +406,24 @@ function renderProjects(){
  <div class="acts"><button class="btn pri" type="button" data-open="${i}" aria-label="Details: ${esc(p.t)}">Details</button>${codeLink(p)}</div></article>`).join('');
 }
 function fitLines(g,t,w){const L=[''];for(const wd of t.split(' ')){const s=(L.at(-1)+' '+wd).trim();if(g.measureText(s).width>w&&L.at(-1))L.push(wd);else L[L.length-1]=s}return L}
-/* Magazine cover, one style for every paper: type only, no figure. */
-const [CBG,CINK,CAC]=['#2d2df5','#fff','#c6ff3d'];
-function fitFont(g,t,w,max,wt,fam){let z=max;do g.font=`${wt} ${z}px ${fam}`;while(g.measureText(t).width>w&&--z>12);return z}
-function cover(x){const c=document.createElement('canvas');c.width=600;c.height=800;const g=c.getContext('2d'),n=PAPERS.indexOf(x)+1,ven=x.venue.replace(/\s*\d{4}$/,'').toUpperCase(),yr=(x.venue.match(/\d{4}/)||[''])[0],[head,sub='']=x.title.split(/:\s+|\?\s+/).map((t,i,a)=>i===0&&/\?/.test(x.title)&&a.length>1?t+'?':t);
- g.fillStyle=CBG;g.fillRect(0,0,600,800);g.fillStyle=CINK;
- // masthead: venue fills the width, issue line under a rule
- const mz=fitFont(g,ven,536,170,900,'Archivo, sans-serif');g.fillText(ven,32,28+mz*.76);
- const ry=48+mz*.76;g.fillRect(32,ry,536,4);g.font='700 18px "JetBrains Mono", monospace';g.fillText(`ISSUE 0${n} · ${yr} · MEDICAL AI`,32,ry+30);
- // status sticker
- g.save();g.translate(486,ry+120);g.rotate(.18);g.fillStyle=CAC;g.beginPath();g.arc(0,0,72,0,7);g.fill();g.lineWidth=4;g.strokeStyle='#0a0a0a';g.stroke();g.fillStyle='#0a0a0a';g.textAlign='center';const sw=x.status.toUpperCase().split(' ');g.font='900 22px Archivo, sans-serif';sw.forEach((w,k)=>g.fillText(w,0,8+(k-(sw.length-1)/2)*24));g.restore();
- // headline fills the middle, dek under it
- g.font='500 22px Inter, sans-serif';const D=fitLines(g,sub,536).filter(Boolean),room=720-(ry+210)-Math.min(D.length,3)*29-24;
- let hz=76,L;do{g.font=`800 ${hz}px Archivo, sans-serif`;L=fitLines(g,head,536)}while(L.length*hz*1.02>room&&(hz-=2)>24);
- g.fillStyle=CINK;let y=ry+210+hz*.8;L.forEach(l=>{g.fillText(l,32,y);y+=hz*1.02});
- g.fillStyle=CAC;g.fillRect(32,y-hz*.55,80,6);g.fillStyle=CINK;
- g.font='500 22px Inter, sans-serif';D.slice(0,3).forEach((l,k)=>g.fillText(k===2&&D.length>3?l.replace(/\s*\S+$/,' …'):l,32,y+14+k*29));
- // footer: barcode and site
- for(let k=0,bx=440;bx<568;k++){const w=1+((n*7+k*13)%4);g.fillRect(bx,742,w,40);bx+=w+2}
- g.font='700 16px "JetBrains Mono", monospace';g.fillText('SHREYANSHXT.GITHUB.IO',32,780);
+/* Brutalist cover, one style for every paper: the headline and a line of tiny mono info, no venue. */
+const [CBG,CINK,CAC,CBL]=['#f1efe8','#0a0a0a','#c6ff3d','#2d2df5'];
+function cover(x){const c=document.createElement('canvas');c.width=600;c.height=800;const g=c.getContext('2d'),n=String(PAPERS.indexOf(x)+1).padStart(2,'0'),yr=(x.venue.match(/\d{4}/)||[''])[0],head=x.title.split(/:\s+|\?\s+/)[0]+(/\?/.test(x.title)?'?':'');
+ g.fillStyle=CBG;g.fillRect(0,0,600,800);
+ // faint grid paper, same as the page background
+ g.fillStyle='rgba(10,10,10,.07)';for(let k=40;k<800;k+=40){g.fillRect(k,0,1,800);g.fillRect(0,k,600,1)}
+ g.fillStyle=CINK;g.fillRect(0,0,600,14);g.fillRect(0,0,14,800);g.fillRect(586,0,14,800);
+ // tiny top line
+ g.font='700 15px "JetBrains Mono", monospace';g.fillText(`№${n}`,40,52);g.textAlign='right';g.fillText(`/${yr}`,560,52);g.textAlign='left';
+ g.fillRect(40,68,520,4);
+ // headline: uppercase, as large as fits above the footer
+ const T=head.toUpperCase();let hz=104,L;do{g.font=`900 ${hz}px Archivo, sans-serif`;L=fitLines(g,T,520)}while((L.length*hz*.92>520||L.some(l=>g.measureText(l).width>520))&&(hz-=2)>28);
+ let y=104+hz*.78;L.forEach(l=>{g.fillText(l,38,y);y+=hz*.92});
+ g.fillStyle=CBL;g.fillRect(40,y-hz*.6,120,16);
+ // footer: black slab with status in acid, tiny mono
+ g.fillStyle=CINK;g.fillRect(0,700,600,100);g.fillStyle=CAC;g.fillRect(40,738,14,14);
+ g.font='700 16px "JetBrains Mono", monospace';g.fillText(x.status.toUpperCase(),66,751);
+ g.fillStyle=CBG;g.textAlign='right';g.fillText('S.SINGH',560,751);
  return c.toDataURL('image/jpeg',.9)}
 function renderPapers(){
  $('#papers').innerHTML=PAPERS.map(x=>`<article class="panel paper cat" id="paper-${x.id}"><div class="shelf" aria-hidden="true"><div class="bk3"><i class="f" id="cov-${x.id}" style="background-image:url(${cover(x)})"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="t"></i><i class="u"></i></div></div><div><p class="meta"><span class="st${x.status==='Published'?' pub':''}">${esc(x.status)}</span><span class="mono">${esc(x.venue)}</span></p>
